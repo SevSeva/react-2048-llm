@@ -83,8 +83,9 @@ function App() {
         )}
       </div>
 
-      <div className="won">You won! Rached 2048 - but can keep going</div>
-      <div className="over">GAME OVER!</div>
+      {won && <div className="won">You won! Rached 2048 - but can keep going</div>}
+      {over && <div className="over">GAME OVER!</div>}
+      
       <p className="footer">Move ARROW keys to play</p>
     </div>
   );

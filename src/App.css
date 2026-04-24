@@ -79,17 +79,46 @@ h1 {
 }
 
 .cell.value-2	{ 
-	background: #ffffff; 
+	background: #ffffff;
+	color: #000000; 
 }
 .cell.value-4	{ 
-	background: #c2c2c2; 
+	background: #c2c2c2;
+	color: #000000; 
 }
 .cell.value-8	{
-	background: #969696; 
+	background: #969696;
+	color: #000000;
 }
-.cell.value-16	{ 
-	background: #616161; 
+.cell.value-16 { 
+	background: #616161;
+	color: #000000; 
 }
-.cell.value-32	{ 
-	background: #464646; 
+.cell.value-32 { 
+	background: #464646;
+	color: #000000; 
+}
+.cell.value-64 { 
+	background: #575757;
+	color: #ffffff; 
+}
+.cell.value-128	{ 
+	background: #4d4d4d; 
+	color: #ffffff;
+}
+.cell.value-256	{ 
+	background: #3a3a3a;
+	color: #ffffff; 
+}
+.cell.value-512	{ 
+	background: #222222;
+	color: #ffffff; 
+}
+.cell.value-1024 { 
+	background: #222222;
+	color: #ffffff;
+}
+.cell.value-2048 { 
+	background: #000000;
+	color: #ffffff; 
 }
