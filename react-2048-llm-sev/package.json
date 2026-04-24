@@ -1,7 +1,7 @@
 {
   "name": "react-2048-llm-sev",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
