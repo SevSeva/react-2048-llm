@@ -1,0 +1,93 @@
+import { useState, useEffect, useCallback } from 'react';
+import './App.css'
+import { boardWithRdmCellGen, canPlayerMove, createInitialBoard, didPlayerWin, moveLogic } from './core';
+
+const MOVE_MAPPING = {
+  ArrowUp: 'up',
+  ArrowDown: 'down',
+  ArrowLeft: 'left',
+  ArrowRight: 'right',
+};
+
+function App() {
+  const [board, setBoard] = useState(() => createInitialBoard());
+  const [score, setScore] = useState(0);
+  const [hint, setHint] = useState(null);
+
+  const reset = () => {
+    setBoard(createInitialBoard());
+    setScore(0);
+    setHint(null);
+  };
+
+  let won = didPlayerWin(board);
+  let over = !canPlayerMove(board);
+
+  const handleMove = useCallback((direction) => {
+    setBoard((prev) => {
+      const { board: next, gains, updated } = moveLogic(prev, direction);
+      if (!updated) return prev;
+      setScore((s) => s + gains);
+      setHint(null);
+
+      return boardWithRdmCellGen(next);
+    });
+  }, []);
+
+  useEffect(() => {
+    const handler = (e) => {
+      const direction = MOVE_MAPPING[e.key];
+      if (direction) {
+        e.preventDefault();
+        handleMove(direction);
+      }
+    };
+    window.addEventListener('keydown', handler);
+
+    return () => window.removeEventListener('keydown', handler);
+  }, [handleMove]);
+
+  return (
+    <div className="app">
+      <h1>React 2048 with LLM Solver - Sev</h1>
+      <div className="header">
+        <span>Score: {score}</span>
+        <button onClick={reset}>New Game</button>
+      </div>
+
+      <div className="board">
+        {board.map((row, index) => (
+          <div className="row" key={index}>
+            {row.map((cellValue, cIndex) => (
+              <div key={cIndex} className={`cell value-${cellValue}`}>
+                {cellValue || ''}
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+
+      <div className="solver">
+        <div className="buttons">
+          <button disabled={over}>
+            Suggest (AI Algo)
+          </button>
+          <button disabled={over}>
+            Suggest (LLM)
+          </button>
+        </div>
+        {hint && (
+          <div className="hint">
+            {hint.source}: {String(hint.direction).toUpperCase()}
+          </div>
+        )}
+      </div>
+
+      <div className="won">You won! Rached 2048 - but can keep going</div>
+      <div className="over">GAME OVER!</div>
+      <p className="footer">Move ARROW keys to play</p>
+    </div>
+  );
+}
+
+export default App

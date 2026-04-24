@@ -1,0 +1,95 @@
+body {
+	margin: 0;
+	min-height: 100vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background: #ffffff;
+}
+
+.app {
+	max-width: 500px;
+	text-align: center;
+}
+
+.header {
+	margin-bottom: 14px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.board {
+	display: inline-block;
+	background: black;
+	padding: 12px;
+	border-radius: 8px;
+}
+
+.row {
+	display: flex;
+}
+
+.cell {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgba(255, 0, 0, 0.4);
+	color: black;
+	border-radius: 4px;
+	font-size: 32px;
+	font-weight: bold;
+	width: 70px;
+	height: 70px;
+	margin: 5px;
+}
+
+/* .solver {
+}
+
+.buttons {
+} */
+
+.won  { 
+	background: #ffffff; 
+	color: #06c532; 
+	margin-top: 14px;
+	padding: 12px;
+	border-radius: 8px;
+	font-weight: bold;
+}
+
+.over {
+	color: red;
+	font-size: 32px;
+	font-weight: bold;
+	margin-top: 14px;
+}
+
+.footer {
+	color: #007cb6;
+	font-size: 14px;
+	margin-top: 14px;
+} 
+
+h1 {
+  margin: 0 0 14px;
+	font-size: 24px;
+	color: #007cb6;
+}
+
+.cell.value-2	{ 
+	background: #ffffff; 
+}
+.cell.value-4	{ 
+	background: #c2c2c2; 
+}
+.cell.value-8	{
+	background: #969696; 
+}
+.cell.value-16	{ 
+	background: #616161; 
+}
+.cell.value-32	{ 
+	background: #464646; 
+}

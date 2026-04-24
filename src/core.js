@@ -22,12 +22,12 @@ export function emptyCells(board) {
   return cells;
 }
 
-export function boardWithRdmCellGen(board, rdmNumber) {
+export function boardWithRdmCellGen(board, rdmNumber = Math.random) {
   const cells = emptyCells(board);
 
   if (cells.length === 0) return board;
 
-  const [row, cell] = cells[Math.floor(rdmNumberGen() * cells.length)];
+  const [row, cell] = cells[Math.floor(rdmNumber() * cells.length)];
 
 	// remember? in this game there is 90% chance I get a 2 and 10% chance for a 4
 	const next = cloneBoard(board);
