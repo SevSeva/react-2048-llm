@@ -5,11 +5,16 @@ body {
 	justify-content: center;
 	align-items: center;
 	background: #ffffff;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 
 .app {
 	max-width: 500px;
 	text-align: center;
+  
+  h1 {
+    font-size: 19px;
+  }
 }
 
 .header {
