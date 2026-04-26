@@ -44,11 +44,18 @@ body {
 	margin: 5px;
 }
 
-/* .solver {
+.solver {
+	margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
 }
 
 .buttons {
-} */
+  display: flex;
+  gap: 8px;
+}
 
 .won  { 
 	background: #ffffff; 

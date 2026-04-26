@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import './App.css'
 import { boardWithRdmCellGen, canPlayerMove, createInitialBoard, didPlayerWin, moveLogic } from './core';
+import { algoSuggestion } from './algo';
 
 const MOVE_MAPPING = {
   ArrowUp: 'up',
@@ -34,6 +35,11 @@ function App() {
     });
   }, []);
 
+  const handleAlgoSuggestion = () => {
+    const direction = algoSuggestion(board);
+    setHint({ source: 'Algo Hint', direction });
+  };
+
   useEffect(() => {
     const handler = (e) => {
       const direction = MOVE_MAPPING[e.key];
@@ -49,7 +55,7 @@ function App() {
 
   return (
     <div className="app">
-      <h1>React 2048 with LLM Solver - Sev</h1>
+      <h1>React 2048 with Algo/LLM Solver</h1>
       <div className="header">
         <span>Score: {score}</span>
         <button onClick={reset}>New Game</button>
@@ -69,7 +75,7 @@ function App() {
 
       <div className="solver">
         <div className="buttons">
-          <button disabled={over}>
+          <button onClick={handleAlgoSuggestion} disabled={over}>
             Suggest (AI Algo)
           </button>
           <button disabled={over}>
