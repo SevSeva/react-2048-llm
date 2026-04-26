@@ -1,3 +1,6 @@
+![screenshot](src/assets/image.png)
+
+
 # Project Scope
 
 I was recently given a challange to build a 2048-style game. I have played the game a few times long time ago and totally forgot about it - but - I kind of remembered the game dynamics more or less once I saw it again. I had a quick game to refresh my memory.
