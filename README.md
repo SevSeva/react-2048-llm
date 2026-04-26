@@ -69,3 +69,9 @@ First install dependencies:
 
 Then to run server:
 - ```npm run dev```
+
+## Testing
+
+Thanks to the super fast local Vite server, I could simply do manual testing via Chrome Console and use the native hot-reload functionality to iterate quickly.
+As the requirements specifiy only a structure and maintanable codebase, but do not specify to produce a production-ready app, did not indulge into further testing like unit tests.
+

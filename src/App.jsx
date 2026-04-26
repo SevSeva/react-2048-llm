@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import './App.css'
 import { boardWithRdmCellGen, canPlayerMove, createInitialBoard, didPlayerWin, moveLogic } from './core';
 import { algoSuggestion } from './algo';
+import { llmSuggetion, loadLlm } from './llm';
 
 const MOVE_MAPPING = {
   ArrowUp: 'up',
@@ -14,6 +15,8 @@ function App() {
   const [board, setBoard] = useState(() => createInitialBoard());
   const [score, setScore] = useState(0);
   const [hint, setHint] = useState(null);
+  const [loadingLlm, setLoadingLlm] = useState(false);
+  const [firstLlmLoad, setFirstLlmLoad] = useState('')
 
   const reset = () => {
     setBoard(createInitialBoard());
@@ -38,6 +41,24 @@ function App() {
   const handleAlgoSuggestion = () => {
     const direction = algoSuggestion(board);
     setHint({ source: 'Algo Hint', direction });
+  };
+
+  const handleLlmSuggestion = async () => {
+    setLoadingLlm(true);
+    if (firstLlmLoad === '') setFirstLlmLoad('Loading SmolLM Model (first time: 270MB)')
+
+    try {
+      await loadLlm();
+      const { direction, raw } = await llmSuggetion(board);
+      if (direction) {
+        setHint({ source: 'SmolLM', direction });
+      } else {
+        setHint({ source: 'SmolLM', direction: 'No valid direction received..' });
+      }
+    } finally {
+      setLoadingLlm(false);
+      setFirstLlmLoad('')
+    }
   };
 
   useEffect(() => {
@@ -78,10 +99,11 @@ function App() {
           <button onClick={handleAlgoSuggestion} disabled={over}>
             Suggest (AI Algo)
           </button>
-          <button disabled={over}>
+          <button onClick={handleLlmSuggestion} disabled={over || loadingLlm}>
             Suggest (LLM)
           </button>
         </div>
+        {firstLlmLoad && <div className="hint">{firstLlmLoad}</div>}
         {hint && (
           <div className="hint">
             {hint.source}: {String(hint.direction).toUpperCase()}
